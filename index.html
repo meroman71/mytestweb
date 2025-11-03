@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Age & Generation Calculator</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="main-container">
+        <!-- Top section for controls -->
+        <div class="controls-container">
+            <div class="header">
+                <h1>Calculator</h1>
+                <div id="datetime-container"></div>
+            </div>
+            <div class="settings-and-input">
+                <div class="settings-buttons">
+                    <button id="lang-toggle">AR</button>
+                    <button id="dark-mode-toggle">🌙</button>
+                </div>
+                <div class="input-group">
+                    <input type="date" id="birthdate" aria-label="Enter your birthdate">
+                    <button id="calculate-btn">Calculate Age</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Grid for results -->
+        <div class="results-container">
+            <div class="result-card" id="age-card">
+                <div class="result-icon">🎂</div>
+                <div class="result-text">
+                    <h3 data-key="age_title">Your Age</h3>
+                    <p id="age-result"></p>
+                </div>
+            </div>
+            <div class="result-card" id="generation-card">
+                <div class="result-icon">👥</div>
+                <div class="result-text">
+                    <h3 data-key="gen_title">Your Generation</h3>
+                    <p id="generation-result"></p>
+                </div>
+            </div>
+            <div class="result-card" id="horoscope-card">
+                <div class="result-icon">🔮</div>
+                <div class="result-text">
+                    <h3 data-key="horoscope_title">Your Horoscope</h3>
+                    <p id="horoscope-result"></p>
+                </div>
+            </div>
+            <div class="result-card" id="horoscope-traits-card">
+                <div class="result-icon">✨</div>
+                <div class="result-text">
+                    <h3 data-key="horoscope_traits_title">Horoscope Traits</h3>
+                    <p id="horoscope-traits-result"></p>
+                </div>
+            </div>
+            <div class="result-card" id="celebs-card">
+                <div class="result-icon">⭐</div>
+                <div class="result-text">
+                    <h3 data-key="celebs_title">Famous Birthdays</h3>
+                    <ul id="celebs-list"></ul>
+                </div>
+            </div>
+            <div class="result-card" id="events-card">
+                <div class="result-icon">🌍</div>
+                <div class="result-text">
+                    <h3 data-key="events_title">On This Day in History</h3>
+                    <ul id="events-list"></ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

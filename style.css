@@ -1,0 +1,302 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+:root {
+    --bg-color: #f4f7f9;
+    --text-color: #334155;
+    --card-bg-color: #ffffff;
+    --primary-color: #4f46e5;
+    --secondary-color: #f59e0b;
+    --border-color: #e2e8f0;
+    --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+    --font-family: 'Poppins', sans-serif;
+
+    /* Dark Mode */
+    --bg-color-dark: #111827;
+    --text-color-dark: #e5e7eb;
+    --card-bg-color-dark: #1f2937;
+    --border-color-dark: #374151;
+}
+
+body {
+    font-family: var(--font-family);
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 2rem;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+body.dark-mode {
+    background-color: var(--bg-color-dark);
+    color: var(--text-color-dark);
+}
+
+.main-container {
+    width: 100%;
+    max-width: 1200px;
+    background-color: var(--card-bg-color);
+    border-radius: 1.5rem;
+    box-shadow: var(--shadow);
+    padding: 2.5rem;
+    transition: background-color 0.3s;
+}
+
+body.dark-mode .main-container {
+    background-color: var(--card-bg-color-dark);
+}
+
+/* --- Header & Controls --- */
+.controls-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 2rem;
+    margin-bottom: 2rem;
+}
+body.dark-mode .controls-container {
+    border-color: var(--border-color-dark);
+}
+
+.header {
+    flex-grow: 1;
+}
+
+h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin: 0 0 0.5rem 0;
+    color: var(--primary-color);
+}
+
+#datetime-container {
+    font-size: 1rem;
+    font-weight: 400;
+    color: #64748b;
+}
+body.dark-mode #datetime-container {
+    color: #9ca3af;
+}
+
+.settings-and-input {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 1.5rem;
+}
+
+.settings-buttons {
+    display: flex;
+    gap: 0.75rem;
+}
+
+#dark-mode-toggle, #lang-toggle {
+    background-color: #eef2ff;
+    color: var(--primary-color);
+    border: none;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 0.75rem;
+    width: 50px;
+    height: 45px;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: background-color 0.3s, color 0.3s;
+}
+body.dark-mode #dark-mode-toggle, body.dark-mode #lang-toggle {
+    background-color: #3730a3;
+    color: #e0e7ff;
+}
+
+.input-group {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+}
+
+input[type="date"] {
+    padding: 0.9rem 1rem;
+    border-radius: 0.75rem;
+    border: 1px solid var(--border-color);
+    background-color: var(--card-bg-color);
+    color: var(--text-color);
+    font-size: 1rem;
+    font-family: var(--font-family);
+    width: 200px;
+}
+body.dark-mode input[type="date"] {
+    background-color: var(--card-bg-color-dark);
+    border-color: var(--border-color-dark);
+    color: var(--text-color-dark);
+}
+
+button#calculate-btn {
+    background: var(--primary-color);
+    color: #fff;
+    padding: 0.9rem 1.75rem;
+    border: none;
+    border-radius: 0.75rem;
+    cursor: pointer;
+    font-size: 1.1rem;
+    font-weight: 600;
+    transition: background-color 0.3s, transform 0.2s;
+}
+button#calculate-btn:hover {
+    background-color: #4338ca;
+    transform: translateY(-2px);
+}
+
+/* --- Results --- */
+.results-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+    padding-top: 1rem;
+}
+
+.result-card {
+    background-color: var(--card-bg-color);
+    border: 1px solid var(--border-color);
+    border-radius: 1rem;
+    padding: 1.5rem;
+    display: none; /* Hidden by default */
+    flex-direction: column;
+    transition: background-color 0.3s, border-color 0.3s;
+}
+body.dark-mode .result-card {
+    background-color: var(--card-bg-color-dark);
+    border-color: var(--border-color-dark);
+}
+
+/* Special styling for the main age card */
+#age-card {
+    grid-column: 1 / -1; /* Span full width */
+    background-color: var(--primary-color);
+    color: #fff;
+    border: none;
+}
+body.dark-mode #age-card {
+    background-color: #4338ca;
+}
+
+#age-card .result-icon, #age-card .result-text h3 {
+    color: #fff;
+}
+
+#age-card #age-result {
+    font-size: 2rem;
+    font-weight: 700;
+}
+#age-card #age-result span {
+    color: var(--secondary-color);
+    font-weight: 700;
+}
+#age-card #age-result .label {
+    font-size: 1.2rem;
+    font-weight: 400;
+    color: #c7d2fe;
+}
+
+
+.result-icon {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    color: var(--primary-color);
+}
+
+.result-text h3 {
+    margin: 0 0 0.5rem 0;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #475569;
+}
+body.dark-mode .result-text h3 {
+    color: #cbd5e1;
+}
+
+.result-text p, .result-text ul {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.6;
+}
+
+.result-text p span {
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+.result-text ul {
+    list-style-type: none;
+    padding-left: 0;
+}
+
+.result-text ul li {
+    margin-bottom: 0.5rem;
+    position: relative;
+    padding-left: 1.5rem;
+}
+.result-text ul li::before {
+    content: '›';
+    position: absolute;
+    left: 0;
+    color: var(--primary-color);
+    font-weight: 600;
+    font-size: 1.2rem;
+}
+
+
+/* Responsive */
+@media (max-width: 900px) {
+    .controls-container {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 1.5rem;
+    }
+    .settings-and-input {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .input-group {
+        flex-grow: 1;
+    }
+    input[type="date"] {
+        width: 100%;
+    }
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 1rem;
+    }
+    .main-container {
+        padding: 1.5rem;
+    }
+    .settings-and-input {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .settings-buttons {
+        justify-content: flex-end;
+    }
+    .input-group {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    input[type="date"] {
+        width: auto;
+    }
+    h1 {
+        font-size: 2rem;
+    }
+    #age-card #age-result {
+        font-size: 1.5rem;
+    }
+}
